@@ -1,5 +1,7 @@
 package com.clafaleo.parking_control.services;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.clafaleo.parking_control.models.ParkingSpotModel;
@@ -23,18 +25,22 @@ public class ParkingSpotService {
     }
 
     public boolean existsByLicensePlateCar(String licensePlateCar) {
-        // TODO Auto-generated method stub
+        
         return  parkingSpotRepository.existsByLicensePlateCar(licensePlateCar);
     }
 
     public boolean existsByParkingSpotNumber(String parkingSpotNumber) {
-        // TODO Auto-generated method stub
+        
         return parkingSpotRepository.existsByParkingSpotNumber(parkingSpotNumber);
     }
 
     public boolean existsByApartmentAndBlock(String apartment, String block) {
-        // TODO Auto-generated method stub
+
         return  parkingSpotRepository.existsByApartmentAndBlock(apartment, block);
+    }
+
+    public List<ParkingSpotModel> findAll() {
+        return parkingSpotRepository.findAll();
     }
 
 }
